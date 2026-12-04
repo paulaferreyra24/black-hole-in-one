@@ -47,7 +47,8 @@ export function startApp(root: HTMLElement) {
   function showMenu() {
     screen = "menu";
     hudRoot.hidden = true;
-    overlay.className = "overlay visible";
+    // Dimmed, so the level drawn behind never competes with the cards.
+    overlay.className = "overlay visible dim";
     renderMenu(overlay, LEVELS, progress, play);
   }
 
