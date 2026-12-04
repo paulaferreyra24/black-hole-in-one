@@ -44,7 +44,7 @@ As a player, I want the ball to bounce on planets and come to rest, so that I ca
 - AC2: It bounces, losing energy on each bounce, and slides with friction.
 - AC3: When it is almost still, it stops and the next shot can be taken from there.
 
-### US-05 Lost balls — `doing`
+### US-05 Lost balls — `done`
 
 As a player, I want a lost ball to come back, so that one bad shot does not end the level.
 
@@ -52,9 +52,14 @@ As a player, I want a lost ball to come back, so that one bad shot does not end 
 - AC2: A ball still flying after a time limit (stuck in orbit) is treated the same way.
 - AC3: A message tells the player what happened.
 
+  _Checked 2026-12-04 in Chrome (Playwright at 1280×720), playing every level with
+  the solver's shots turned into real drags: a ball shot out of the play area came
+  back to its tee with "Lost in space. +1 stroke" and 2 strokes. The orbit time limit is the
+  same path with its own message, covered by the session tests._
+
 ## Epic 3 — Goal and scoring
 
-### US-06 Sinking the ball — `doing`
+### US-06 Sinking the ball — `done`
 
 As a player, I want the black hole to swallow the ball, so that I finish the level.
 
@@ -62,16 +67,25 @@ As a player, I want the black hole to swallow the ball, so that I finish the lev
 - AC2: The ball spirals in with an animation before the result appears.
 - AC3: The result shows strokes, par and stars.
 
-### US-07 Par and stars — `doing`
+  _Checked 2026-12-04 in Chrome (Playwright at 1280×720), playing every level with
+  the solver's shots turned into real drags: frames taken from the canvas show the
+  ball circling inward and shrinking into the centre before "Black hole in one! ★★★ 1
+  stroke · par 2" appears._
+
+### US-07 Par and stars — `done`
 
 As a player, I want a score that rewards good play, so that I want to replay levels.
 
 - AC1: 3 stars at or under par, 2 stars at par + 1 or + 2, 1 star otherwise.
 - AC2: The best result per level is saved in the browser and shown in level select.
 
+  _Checked 2026-12-04 in Chrome (Playwright at 1280×720), playing every level with
+  the solver's shots turned into real drags: every level scored 3 stars at or under par, and
+  "30 / 30 stars" with each card's stars survived a reload._
+
 ## Epic 4 — Levels and navigation
 
-### US-08 Level select — `doing`
+### US-08 Level select — `done`
 
 As a player, I want to choose a level, so that I can replay or continue.
 
@@ -79,12 +93,21 @@ As a player, I want to choose a level, so that I can replay or continue.
 - AC2: A level unlocks when the previous one is completed.
 - AC3: From a finished level I can retry or go to the next one.
 
-### US-09 Ten levels — `doing`
+  _Checked 2026-12-04 in Chrome (Playwright at 1280×720), playing every level with
+  the solver's shots turned into real drags: a fresh browser shows only level 1 open, each
+  level opened after the previous was finished, Retry restarts at 0 strokes and "Next level"
+  opens the next one. The menu dims the level drawn behind it so the cards stay readable._
+
+### US-09 Ten levels — `done`
 
 As a player, I want levels that teach and then challenge, so that the game has a curve.
 
 - AC1: Level 1 needs no gravity trick; later levels introduce obstacles, curved shots, heavy wells, gaps and slingshots one idea at a time.
 - AC2: Every level is solvable, proven by an automated test that finds a shot sequence within par.
+
+  _Checked 2026-12-04 in Chrome (Playwright at 1280×720), playing every level with
+  the solver's shots turned into real drags: all ten were finished in the browser with
+  the solver's shots, so the browser's physics matches the tests' step for step (R5)._
 
 ## Backlog (1.1)
 
