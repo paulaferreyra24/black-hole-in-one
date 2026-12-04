@@ -194,8 +194,11 @@ body,
   border-color: var(--accent);
 }
 .level-card:disabled {
-  opacity: 0.4;
   cursor: not-allowed;
+}
+/* Fade the content, not the card: a see-through card lets the planets behind show. */
+.level-card:disabled > * {
+  opacity: 0.4;
 }
 .level-num {
   font-size: 12px;
