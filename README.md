@@ -32,6 +32,11 @@ npm run check    # typecheck + lint + tests
 npm run build
 ```
 
+## Container image
+
+`Dockerfile` builds the game and serves it as a static site on :80 with Caddy. The
+production setup lives in the separate `deploy` repository.
+
 ## Docs
 
 |                                      |                                                                       |
